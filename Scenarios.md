@@ -30,7 +30,7 @@ Below, we present in this subsection a brief description of implemented roles. T
 - C2 Approach Manager: determine the more suitable C2 Approach to execute the mission.
 
 # Token
-The communication among members was implemented using a token-based communication system. This token carries out useful information, such as a list of available tasks, a list of allocations (list of pairs mapping task performer to task), and control variables. The token distribution depends upon the current topology of the team and access to information varies with the roles each member play.
+The communication among members was implemented using a token-based communication system, inspired by the [following research](https://www.researchgate.net/publication/324042502_Solving_task_allocation_problem_in_multi_Unmanned_Aerial_Vehicles_systems_using_Swarm_intelligence). This token carries out useful information, such as a list of available tasks, a list of allocations (list of pairs mapping task performer to task), and control variables. The token distribution depends upon the current topology of the team and access to information varies with the roles each member play.
 
 # Dynamic Changes
 In the latest version of the simulation, three possible dynamic events are available: 
