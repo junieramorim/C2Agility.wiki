@@ -4,7 +4,7 @@ Our simulation replicates a team of Unmanned Aerial Vehicles (UAVs) executing a 
 # Tasks
 Each task can be classified across 5 different types, such as type 0, 1, 2, 3, and 4. At the beginning of the simulation, it is randomly chosen which type each task is. Each type of task demands a distinct amount of ticks to be performed.
 
-| Task Type / Time Cost |
+| Task Type | Time Cost |
 |:-------------:|:---:|
 |       0       | 90 |
 |       1       | 100 |
