@@ -47,6 +47,17 @@ In the latest version of the simulation, three possible dynamic events are avail
 - Environment Change: it decreases the quality of all existent sensors of a randomly chosen type;
 - Sensor Failure: it annuls one randomly chosen sensor of a randomly chosen member.
 
+# C2 Approach
+In every tick of execution, the team is organized in some C2 Approach, i.e., the structure of communication, distribution of information, and decision rights. There are 5 possibles C2 Approaches:
+
+- Conflicted;
+- Deconflicted;
+- Coordinated;
+- Collaborative;
+- Edge.
+
+More details about these organizations are presented in the paperwork.
+
 # Observations
 - All the parameters, including randomly generated ones, are related to the scenario seed. Hence, executions that use the same seed sets the scenario up with the same parameters.
 
