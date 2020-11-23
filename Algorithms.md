@@ -3,19 +3,26 @@ Here, we describe basic concepts of the simulator with more detail, such as the 
 
 The _step_ method concentrates the main execution of each member's roles. Moreover, this method has a specific mechanism to control time limits to receive and process the token. Such control provides data exchange among the members accordingly to the current [C2 approach](https://github.com/junieramorim/C2Agility/wiki/Scenarios) to re-establish the information exchange throughout the team. Finally, it consumes 1 unit of fuel at each tick.
 
-# Dynamic Events Algorithm
+Bellow, you can find the main processes that describe the algorithms performed by the simulator:
+
+## Dynamic Events
 Before the simulation starts, we create random [dynamic events](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/controller/DynamicChange.java), briefly described [here](https://github.com/junieramorim/C2Agility/wiki/Scenarios). These events are inserted randomly during the simulation execution.
 
-# Tasks Performing
+## Tasks Performing
 This functionality is performed by the [_Executor_](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/roles/Executor.java) role. After tasks management, it performs the self configuration through the activation of some onboard [sensors](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/entities/Sensor.java), to perform the tasks allocated. If the member possesses the token, it updates the token with its execution information in order to compose the whole system awareness.
 
+## Tasks Allocation
+This functionality is performed by the [_TaskAllocator_](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/roles/TaskAllocator.java) role. The allocation process of the available tasks depends on the current [C2 approach](https://github.com/junieramorim/C2Agility/wiki/Scenarios).  Although the process depends on the team's organization, all variations use an allocation method that considers the best pair _([Task](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/entities/Task.java), [Drone](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/entities/Drone.java))_ greedily. This calculus considers the distance to the task and the energy required for the displacement and task execution.
 
-# Allocation Algorithm
-This functionality is performed in the [_TaskAllocator_](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/roles/TaskAllocator.java) role. After receiving the token from another member(s), the first action is to update control and management lists inside the token, such as collecting non-feasible tasks from the members. The last action is to allocate the available tasks to members. This allocation process depends on the current [C2 approach](https://github.com/junieramorim/C2Agility/wiki/Scenarios). 
 
-Although the process varies on the organization of the team, all variations use an allocation method that considers the best pair _([Task](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/entities/Task.java), [Drone](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/entities/Drone.java))_ in a greedy manner. At each iteration, the algorithm chooses the best pair accordingly to a task's weight and the drone's onboard useful [sensors](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/entities/Sensor.java) to the task. The weight is defined by the additional marginal distance to achieve the task. Finally, it is necessary to check if the member will have enough energy to reach the task, discarding any possible dynamic events, which are unknown to the task allocator.
+After receiving the token from another member(s), the first action is to update control and management lists inside the token, such as collecting non-feasible tasks from the members. The last action is to allocate the available tasks to members. 
+
+
+At each iteration, the algorithm chooses the best pair accordingly to a task's weight and the drone's onboard useful [sensors](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/entities/Sensor.java) to the task. 
+
+The weight is defined by the additional marginal distance to achieve the task. Finally, it is necessary to check if the member will have enough energy to reach the task, discarding any possible dynamic events, which are unknown to the task allocator.
 
 An intuitive way to calculate the weight is showed as follows: ```weight (task, drone) = absolute(position(task) - position(last_task drone)) / quality(drone, task)```
 
-# Maneuver Algorithm
+## Maneuver Algorithm
 This functionality is performed in the [_C2ApproachSelector_](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/roles/C2ApproachSelector.java) role. The first action is to determine if the team will perform a maneuver, based on some arbitrary criteria, such as evaluating this randomly or using performance as the main metric. The member that plays this role uses the team's information, such as the number of active members and their [sensors](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/entities/Sensor.java), to evaluate the next [C2 approach](https://github.com/junieramorim/C2Agility/wiki/Scenarios) the team will follow. If it detects the necessity to change, it executes a handshake with the team, by adding a request to the [_Token_](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/entities/Token.java). Then, the members waits for the entire team to respond. If the answer is positive, i.e., everybody accepts the [C2 approach](https://github.com/junieramorim/C2Agility/wiki/Scenarios) change, the member rebuilds the current [_Token_](https://github.com/junieramorim/C2Agility/blob/main/source/repast-workspace/src/entities/Token.java) to properly switch to the new [C2 approach](https://github.com/junieramorim/C2Agility/wiki/Scenarios). Otherwise, the handshake is canceled and the team maintains the current [C2 approach](https://github.com/junieramorim/C2Agility/wiki/Scenarios).
