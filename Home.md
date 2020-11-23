@@ -1,6 +1,6 @@
 # Summary
 
-The side menu is organised as following:
+The side menu is organized as following:
 
 - **Algorithms** - We provide more details about the algorithms applied in the simulator, such as the allocation algorithm and the maneuver (C2 Approach change) algorithm;
 - **Artifacts** - We present complementary artifacts for the project, such as class diagrams for architectural analysis and the result files from the simulation;
