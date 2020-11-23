@@ -1,5 +1,5 @@
-# Abstract
-The simulation was performed in batch mode using the _Repast_ tool, saving the results into files.
+# Goal
+The simulation was performed in batch mode using the _Repast_ tool, saving the results into files. Here, we provide more details on how to reproduce the experiment.
 
 # Files Organization
 
