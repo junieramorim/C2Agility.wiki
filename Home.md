@@ -7,4 +7,4 @@ The side menu is organized as following:
 - **Environment** - We redirect the reader to the main tool of the project, _Repast Simphony_;
 - **Scenarios** - We detail the simulated mission, used as a problem statement in the paperwork;
 - **R Scripts** - We give a  brief explanation about the function and use of the R scripts; 
-- **Reproducibility** - We detail fundamental steps and observations to reproduce the experiments presented in the paperwork;
+- **Reproducibility** - We detail fundamental steps and observations to reproduce the experiments presented in the paperwork.
