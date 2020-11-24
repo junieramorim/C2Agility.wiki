@@ -19,14 +19,13 @@ However, these runtime reconfigurations are limited by two elements: the member'
 
 Each member of the team plays a set of 1, 2 or 3 roles randomly chosen and described in the paperwork. Furthermore, the team of members operates an initial C2 Approach pre-selected as De-Conflicted. Such a C2 Approach is implemented as a network with ring topology.
 
-
 The members are created, at the beginning, with a random feature model that defines different ser of sensors onboard. When the fuel finishes or the sensors have issues, the member gets unavailable to perform any task and such occurrence defines a dynamic context.
 
 
-
-
 ## Sensors
-In the simulation, 5 types of onboard sensors are available. Each sensor is capable of executing a certain set of tasks with a range of percentages of execution quality. Also, it exists one and only one sensor capable of accomplishing one type of task with maximum quality. The table below shows the default quality matrix used.
+In the simulation, 5 types of onboard sensors are available. Each sensor has a compatibility level to a type of task represented by a quality value in percentage. Sensors whose quality to perform a certain type of task is 0, means that it is not capable of performing it. In turn, quality 1 indicates a sensor completely compatible with that type of task.
+
+The table below shows the default quality matrix used.
 
 | Sensor / Task |  0  |  1  |  2  |  3  |  4  |
 |:-------------:|:---:|:---:|:---:|:---:|:---:|
@@ -36,12 +35,17 @@ In the simulation, 5 types of onboard sensors are available. Each sensor is capa
 |       D       | 0.5 | 0.0 | 0.0 | 1.0 | 0.0 |
 |       E       | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 |
 
+These sensors are features within the members' Feature Model, that guides their implementation.
+
+
 ## Roles
-Below, we present in this subsection a brief description of implemented roles. To understand more deeply the roles is recommended to read the paperwork.
+Below, we present in this subsection a brief description of implemented roles. More details about them can be found in the paperwork.
 
 - Task Performer: execute tasks during the simulation;
 - Task Allocator: allocate and distribute tasks to task performs;
 - C2 Approach Manager: determine the more suitable C2 Approach to execute the mission.
+
+Each member can perform one, two or three roles simultaneously according to the C2 Approach operated.
 
 # Token
 The communication among members was implemented using a token-based communication system, inspired by the [following research](https://www.researchgate.net/publication/324042502_Solving_task_allocation_problem_in_multi_Unmanned_Aerial_Vehicles_systems_using_Swarm_intelligence). This token carries out useful information, such as a list of available tasks, a list of allocations (list of pairs mapping task performer to task), and control variables. The token distribution depends upon the current topology of the team and access to information varies with the roles each member play.
