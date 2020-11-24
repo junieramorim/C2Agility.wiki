@@ -48,25 +48,33 @@ Below, we present in this subsection a brief description of implemented roles. M
 Each member can perform one, two or three roles simultaneously according to the C2 Approach operated.
 
 # Token
-The communication among members was implemented using a token-based communication system, inspired by the [following research](https://www.researchgate.net/publication/324042502_Solving_task_allocation_problem_in_multi_Unmanned_Aerial_Vehicles_systems_using_Swarm_intelligence). This token carries out useful information, such as a list of available tasks, a list of allocations (list of pairs mapping task performer to task), and control variables. The token distribution depends upon the current topology of the team and access to information varies with the roles each member play.
+The communication among members was implemented using a token-based communication system, inspired by the [following research](https://www.researchgate.net/publication/324042502_Solving_task_allocation_problem_in_multi_Unmanned_Aerial_Vehicles_systems_using_Swarm_intelligence). This token carries out useful information, such as a list of available tasks, a list of allocations (list of pairs mapping task performer to task), and control variables. 
+
+The network topology used by the C2 Approach operated defines how the token is exchanged by the members. Besides, the information within it depends on the roles played by the member that it is manipulating the token.
+
 
 # Dynamic Changes
 In the latest version of the simulation, three possible dynamic events are available: 
 
-- Member Drop: one randomly chosen member is slaughtered during operation;
-- Environment Change: it decreases the quality of all existent sensors of a randomly chosen type;
-- Sensor Failure: it annuls one randomly chosen sensor of a randomly chosen member.
+- Member Drop: one member is randomly removed from the team, simulating an UAV down during the mission execution.
+- Environment Change: it decreases the quality of a random sensor type in all members that have it.
+- Sensor Failure: it disables one randomly chosen sensor of a randomly chosen member.
+
 
 # C2 Approach
-In every tick of execution, the team is organized in some C2 Approach, i.e., the structure of communication, distribution of information, and decision rights. There are 5 possibles C2 Approaches:
+The C2 Approach defines how the members interact and how they exchange information. In the proposed model, it is represented by the network topology. Such information exchanging provides an awareness level that will affect how it will deal with the mission, i.e., how it will allocate the tasks.
+
+Based on a well known literature in Command and Control domain, there are 5 possibles C2 Approaches:
 
 - Conflicted;
-- Deconflicted;
+- De-Conflicted;
 - Coordinated;
 - Collaborative;
 - Edge.
 
 More details about these organizations are presented in the paperwork.
+
+in the proposed model In every tick of execution, the team is organized in some C2 Approach, i.e., the structure of communication, distribution of information, and decision rights. T
 
 # Observations
 - All the parameters, including randomly generated ones, are related to the scenario seed. Hence, executions that use the same seed sets the scenario up with the same parameters.
