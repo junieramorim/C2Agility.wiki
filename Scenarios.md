@@ -13,11 +13,17 @@ Each task can be classified across 5 different types identified as 0, 1, 2, 3, a
 |       4       | 130 |
 
 # Members
-The team of UAVs is being simulated by a group of Dynamic Software Product Lines. This aspect allows the members to dynamically switch sensors accordingly to which task the member is executing. Moreover, the members possess an amount of fuel, mandatory to move around the map.
+The UAVs are implemented in the simulator as Dynamic Software Product Lines (DSPL). This aspect allows the members to dynamically configure themselves according to information obtained from the environment and from their own systems. It enables the members to switch sensors accordingly to the tasks allocated. The activation or deactivation of features onboard occur autonomously in runtime. 
 
-Each member of the team plays a set of roles described in the paperwork.
+However, these runtime reconfigurations are limited by two elements: the member's fuel, and the mission's deadline. The fuel defines the members' autonomy and it includes the movement to the task to be executed. In turn, the time limit to perform the mission, in ticks, defines the system execution time slice.
 
-At the beginning of the simulation, it is randomly chosen the DSPL for each of the members, i.e., the set of sensors onboard. Also, the set of roles is randomly chosen for each member. Furthermore, the simulator does not allow the members to get an amount of fuel that is insufficient to reach the mission deadline.
+Each member of the team plays a set of 1, 2 or 3 roles randomly chosen and described in the paperwork. Furthermore, the team of members operates an initial C2 Approach pre-selected as De-Conflicted. Such a C2 Approach is implemented as a network with ring topology.
+
+
+The members are created, at the beginning, with a random feature model that defines different ser of sensors onboard. When the fuel finishes or the sensors have issues, the member gets unavailable to perform any task and such occurrence defines a dynamic context.
+
+
+
 
 ## Sensors
 In the simulation, 5 types of onboard sensors are available. Each sensor is capable of executing a certain set of tasks with a range of percentages of execution quality. Also, it exists one and only one sensor capable of accomplishing one type of task with maximum quality. The table below shows the default quality matrix used.
