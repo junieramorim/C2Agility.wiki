@@ -72,12 +72,13 @@ Based on a well known literature in Command and Control domain, there are 5 poss
 - Collaborative;
 - Edge.
 
+An important assumption is that the system is always operating a C2 Approach.
+
 More details about these organizations are presented in the paperwork.
 
-in the proposed model In every tick of execution, the team is organized in some C2 Approach, i.e., the structure of communication, distribution of information, and decision rights. T
-
 # Observations
-- All the parameters, including randomly generated ones, are related to the scenario seed. Hence, executions that use the same seed sets the scenario up with the same parameters.
+The RePast Symphony framework uses a seed to generate the random values used by the simulation. To create similar conditions of comparison, we use a set of predefined seeds in order to generate similar random numbers in scenarios that will be compared. In such case, we can compare different factors reducing the randomness impacts.
+
 
 
 
