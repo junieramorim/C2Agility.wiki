@@ -1,5 +1,5 @@
 # Context
-Our simulation replicates a team of Unmanned Aerial Vehicles (UAVs) executing a reconnaissance mission. The mission is composed of a set of tasks, represented by distinct locations randomly positioned on the map. The team needs to acquire aerial images of these locations in order to complete the mission.
+The experiments made to assess the model replicate a team of Unmanned Aerial Vehicles (UAVs) performing a reconnaissance mission. The mission is composed of a set of independent tasks, represented by distinct locations randomly positioned on the map. The team needs to acquire aerial images of these locations using the most suitable sensors onboard in order to complete the mission. There is no collaboration among the members during a task execution, i.e., each task is performed by only one member.
 
 # Tasks
 Each task can be classified across 5 different types, such as type 0, 1, 2, 3, and 4. At the beginning of the simulation, it is randomly chosen which type each task is. Each type of task demands a distinct amount of ticks to be performed.
