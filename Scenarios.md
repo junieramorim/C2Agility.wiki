@@ -76,7 +76,7 @@ An important assumption is that the system is always operating a C2 Approach.
 
 More details about these organizations are presented in the paperwork.
 
-# Observations
+# Remarks
 The RePast Symphony framework uses a seed to generate the random values used by the simulation. To create similar conditions of comparison, we use a set of predefined seeds in order to generate similar random numbers in scenarios that will be compared. In such case, we can compare different factors reducing the randomness impacts.
 
 
